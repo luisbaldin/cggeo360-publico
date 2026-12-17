@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07336e">
+  <title>Dominialidade · CGGEO360º</title>
+  <link rel="icon" type="image/png" href="./geopnc.png">
+  <link rel="icon" href="./geopnc.ico">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .public-updated-badge {
+      display: inline-flex; align-items: center; gap: .35rem; padding: .32rem .68rem;
+      border-radius: 999px; border: 1px solid var(--stroke); background: var(--paper);
+      color: var(--muted); font-size: .8rem; font-weight: 650; white-space: nowrap;
+    }
+    .dom-public-note {
+      margin: .35rem 0 0; font-size: .78rem; color: var(--muted);
+    }
+    :root[data-theme="marsala"] .public-updated-badge,
+    :root[data-theme="gis"] .public-updated-badge { background: var(--surface-2); color: var(--ink); }
+  </style>
+  <script src="./public-runtime.js" defer></script>
+  <script src="./uf-map.js" defer></script>
+  <script src="./dominialidade.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a href="#dominialidade-geral" class="brand">
+        <img class="brand-logo brand-logo--light" src="./demin.png" alt="DEMIN | CGGEO">
+        <img class="brand-logo brand-logo--dark" src="./demin-dark.png" alt="DEMIN | CGGEO">
+        <span id="brand-title">Dominialidade · CGGEO360º</span>
+      </a>
+    </div>
+    <nav id="topbar-nav" aria-label="Seções do Dominialidade">
+      <a href="#dominialidade-geral" aria-current="page">Situação Geral</a>
+      <a href="#dominialidade-projetos">Por Projeto</a>
+      <a href="#dominialidade-dominial">Dominial</a>
+    </nav>
+    <div class="account">
+      <span id="public-updated" class="public-updated-badge">Carregando atualização…</span>
+      <select id="theme-select" class="theme-select" aria-label="Escolher tema visual" title="Escolher tema visual">
+        <option value="light">Tema: Claro</option>
+        <option value="marsala">Tema: Marsala</option>
+        <option value="gis">Tema: Grafite GIS</option>
+      </select>
+    </div>
+  </header>
+  <main>
+<section id="dominialidade-view" class="ideia-view" >
+      <div class="panel-top-strip">
+        <nav class="view-switch" aria-label="Abas do Dominialidade">
+          <a id="dom-tab-geral" href="#dominialidade-geral" aria-current="page">Situação Geral</a>
+          <a id="dom-tab-projetos" href="#dominialidade-projetos">Situação por Projeto</a>
+          <a id="dom-tab-dominial" href="#dominialidade-dominial">Situação Dominial</a>
+        </nav>
+        <div class="panel-util-actions">
+          <button id="dom-toggle-blocks" class="subtle-icon-btn" type="button" title="Recolher ou expandir blocos" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+            <span>Recolher blocos</span>
+          </button>
+          
+        </div>
+      </div>
+      <p id="dom-notice" class="notice" role="status" hidden></p>
+
+      <div id="dom-geral">
+        <article class="panel section dom-hero-card">
+          <div id="dom-hero-ring" class="dom-hero-ring" aria-hidden="true"></div>
+          <div class="dom-hero-body">
+            <div class="dom-hero-top">
+              <div>
+                <h2>Progresso Geral · Dominialidade</h2>
+                <p id="dom-prog-geral-sub">Média integrada dos 3 projetos (QualificaGEO + ImóvelGEO + GeoPNC).</p>
+              </div>
+              <div class="panel-actions">
+                <strong id="dom-prog-geral-val" class="dom-prog-big">—</strong>
+                
+              </div>
+            </div>
+            <div class="dom-prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso Geral">
+              <div id="dom-prog-geral-bar" class="dom-prog-fill" style="width:0%"></div>
+            </div>
+            <div class="dom-prog-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>Meta 100%</span></div>
+            <div id="dom-hero-pills" class="dom-hero-pills"></div>
+          </div>
+        </article>
+
+        <section class="dom-gauges-grid">
+          <article class="panel dom-gauge-card dom-score-qg">
+            <div class="dom-score-head">
+              <h2>QualificaGEO</h2>
+              <span class="dom-score-unit">RIPs SPUNET</span>
+            </div>
+            <div id="dom-gauge-qg" class="dom-score-body"></div>
+          </article>
+          <article class="panel dom-gauge-card dom-score-ig">
+            <div class="dom-score-head">
+              <h2>ImóvelGEO</h2>
+              <span class="dom-score-unit">Terrenos SPUNET</span>
+            </div>
+            <div id="dom-gauge-ig" class="dom-score-body"></div>
+          </article>
+          <article class="panel dom-gauge-card dom-score-pnc">
+            <div class="dom-score-head">
+              <h2>GeoPNC</h2>
+              <span class="dom-score-unit">LPM + LMEO km</span>
+            </div>
+            <div id="dom-gauge-pnc" class="dom-score-body"></div>
+          </article>
+        </section>
+
+        <article class="panel section">
+          <header class="panel-title">
+            <div>
+              <h2>Situação Geral por UF</h2>
+              <p>Clique em uma UF para abrir sua Ficha Situacional na aba Situação Dominial.</p>
+            </div>
+            <div class="panel-actions qualifica-tg-actions">
+              <input id="dom-geral-search" type="search" class="dom-search-input" placeholder="Filtrar UF…" aria-label="Filtrar UF na tabela">
+              <button id="dom-geral-csv" type="button" class="button secondary dom-mini-btn">CSV</button>
+              
+            </div>
+          </header>
+          <div id="dom-geral-table" class="scroll dom-table-box"></div>
+        </article>
+      </div>
+
+      <div id="dom-projetos" hidden>
+        <section class="panel qualifica-agrup-strip dom-mode-strip" aria-label="Modo de exibição por projeto">
+          <div class="qualifica-agrup-left">
+            <span class="qualifica-agrup-lbl">Modo de Exibição</span>
+            <div class="ideia-bar-toggle" role="group" aria-label="Modo de exibição">
+              <button type="button" id="dom-proj-mode-total" class="ideia-seg-btn active" aria-pressed="true">Total</button>
+              <button type="button" id="dom-proj-mode-pct" class="ideia-seg-btn" aria-pressed="false">Porcentagem</button>
+            </div>
+          </div>
+          <span class="qualifica-agrup-hint">Passe o cursor sobre qualquer barra para ver os valores detalhados por estágio.</span>
+        </section>
+
+        <article class="panel section">
+          <header class="panel-title">
+            <div>
+              <h2>Situação do QualificaGEO</h2>
+              <p>Estágios normalizados por UF no universo SPUNET.</p>
+            </div>
+            <div class="panel-actions"></div>
+          </header>
+          <div class="ideia-legend-inline">
+            <span><span class="swatch" style="--color:#21a454"></span>5 · Concluído</span>
+            <span><span class="swatch" style="--color:#1357be"></span>3 · Em Validação</span>
+            <span><span class="swatch" style="--color:#3989eb"></span>2 · Em Produção</span>
+            <span><span class="swatch" style="--color:#f5ac2b"></span>4 · Pendência</span>
+            <span><span class="swatch" style="--color:#a7b5c8"></span>1 · A Fazer</span>
+          </div>
+          <div id="dom-proj-qg-chart" class="dom-vbar-wrap"></div>
+          <details class="qualifica-mini-table">
+            <summary>Ver tabela de dados (QualificaGEO)</summary>
+            <div id="dom-proj-qg-table" class="scroll dom-table-box"></div>
+          </details>
+        </article>
+
+        <article class="panel section">
+          <header class="panel-title">
+            <div>
+              <h2>Situação do ImóvelGEO</h2>
+              <p>Estágios normalizados por UF cruzados com o QualificaGEO SPUNET.</p>
+            </div>
+            <div class="panel-actions"></div>
+          </header>
+          <div class="ideia-legend-inline">
+            <span><span class="swatch" style="--color:#21a454"></span>5 · Concluído</span>
+            <span><span class="swatch" style="--color:#1357be"></span>3 · Em Validação</span>
+            <span><span class="swatch" style="--color:#3989eb"></span>2 · Em Produção</span>
+            <span><span class="swatch" style="--color:#f5ac2b"></span>4 · Pendência</span>
+            <span><span class="swatch" style="--color:#a7b5c8"></span>1 · A Fazer</span>
+          </div>
+          <div id="dom-proj-ig-chart" class="dom-vbar-wrap"></div>
+          <details class="qualifica-mini-table">
+            <summary>Ver tabela de dados (ImóvelGEO)</summary>
+            <div id="dom-proj-ig-table" class="scroll dom-table-box"></div>
+          </details>
+        </article>
+
+        <article class="panel section">
+          <header class="panel-title">
+            <div>
+              <h2>GeoPNC — Por UF</h2>
+              <p>Extensão publicada, em produção e restante estimada (LPM + LMEO) por UF — alterna com Total / Porcentagem.</p>
+            </div>
+            <div class="panel-actions"></div>
+          </header>
+          <div class="ideia-legend-inline">
+            <span><span class="swatch" style="--color:#21a454"></span>Publicado (km)</span>
+            <span><span class="swatch" style="--color:#1357be"></span>Em Produção (km)</span>
+            <span><span class="swatch" style="--color:#a7b5c8"></span>Estimado (km)</span>
+          </div>
+          <div id="dom-proj-pnc-chart" class="dom-vbar-wrap"></div>
+          <details class="qualifica-mini-table">
+            <summary>Ver tabela de dados (GeoPNC)</summary>
+            <div id="dom-proj-pnc-table" class="scroll dom-table-box"></div>
+          </details>
+        </article>
+      </div>
+
+      <div id="dom-dominial" hidden>
+        <details class="qualifica-block" open>
+          <summary class="qualifica-block-head">
+            <div>
+              <h2>Exclusividade de Fontes &amp; Sobreposição Municipal</h2>
+              <span>Municípios sem interferência, cruzamento de fontes externas, requerimentos e mapas por UF</span>
+            </div>
+          </summary>
+          <div class="qualifica-block-body">
+            <section class="dom-excl-top-kpis">
+              <article class="panel pvg-kpi">
+                <span class="pvg-kpi-label">Total de Municípios Sem Interferência com SPU e Outros Órgãos</span>
+                <strong id="dom-kpi-sem-interf" class="pvg-kpi-value">—</strong>
+                <span id="dom-kpi-sem-interf-sub" class="pvg-kpi-sub">Recorte nacional fixo (v_municipios_exclusividade)</span>
+              </article>
+              <article class="panel pvg-kpi">
+                <span class="pvg-kpi-label">Total de Municípios de Outros Órgãos Sem Interferência com SPU</span>
+                <strong id="dom-kpi-outros-sem-spu" class="pvg-kpi-value">—</strong>
+                <span id="dom-kpi-outros-sem-spu-sub" class="pvg-kpi-sub">Sem nenhuma camada SPU associada</span>
+              </article>
+            </section>
+
+            <section class="panel dom-filters-bar" aria-label="Filtros de exclusividade de fontes">
+              <div class="dom-filter-group dom-filter-fontes">
+                <span class="dom-filter-lbl">Sobreposição à fonte</span>
+                <div id="dom-f-fontes" class="dom-fonte-chips" role="group" aria-label="Filtrar por sobreposição à fonte">
+                  <button type="button" class="dom-fonte-chip" data-fonte="Sem Sobreposição" aria-pressed="false">Sem Sobreposição</button>
+                  <button type="button" class="dom-fonte-chip" data-fonte="DNIT" aria-pressed="false">DNIT</button>
+                  <button type="button" class="dom-fonte-chip" data-fonte="ANEEL/EPE" aria-pressed="false">ANEEL/EPE</button>
+                  <button type="button" class="dom-fonte-chip" data-fonte="INCRA" aria-pressed="false">INCRA</button>
+                  <button type="button" class="dom-fonte-chip" data-fonte="FUNAI" aria-pressed="false">FUNAI</button>
+                  <button type="button" class="dom-fonte-chip" data-fonte="ICMBio" aria-pressed="false">ICMBio</button>
+                  <button type="button" class="dom-fonte-chip" data-fonte="MMA" aria-pressed="false">MMA</button>
+                </div>
+              </div>
+              <div class="dom-filter-group">
+                <span class="dom-filter-lbl">Interferência também com SPU</span>
+                <div class="ideia-bar-toggle" role="group" aria-label="Incluir interferência com SPU">
+                  <button type="button" id="dom-f-spu-nao" class="ideia-seg-btn active" aria-pressed="true">Não (False)</button>
+                  <button type="button" id="dom-f-spu-sim" class="ideia-seg-btn" aria-pressed="false">Sim (True)</button>
+                </div>
+              </div>
+              <label class="field compact">UF
+                <select id="dom-f-uf" aria-label="Adicionar UF ao filtro"><option value="">Adicionar UF…</option></select>
+              </label>
+              <div id="dom-f-uf-chips" class="qualifica-chips"></div>
+              <button id="dom-f-clear" class="button text-button" type="button" hidden>Limpar filtros</button>
+            </section>
+
+            <section class="dom-excl-mid">
+              <div class="dom-excl-left-kpis">
+                <article class="panel pvg-kpi">
+                  <span class="pvg-kpi-label">Total de Municípios Contabilizados</span>
+                  <strong id="dom-kpi-mun-contab" class="pvg-kpi-value">—</strong>
+                  <span id="dom-kpi-mun-contab-sub" class="pvg-kpi-sub">Percentual sobre 5.573 municípios</span>
+                </article>
+                <article class="panel pvg-kpi">
+                  <span class="pvg-kpi-label">Total de Requerimentos Contabilizados</span>
+                  <strong id="dom-kpi-req-contab" class="pvg-kpi-value">—</strong>
+                  <span id="dom-kpi-req-contab-sub" class="pvg-kpi-sub">Percentual sobre requerimentos identificados</span>
+                </article>
+                <article class="panel dom-fontes-mini-card">
+                  <h3>Distribuição por Fonte (no recorte)</h3>
+                  <div id="dom-excl-fontes-mini" class="dom-fontes-mini-list"></div>
+                </article>
+              </div>
+              <article class="panel dom-excl-table-panel">
+                <header class="panel-title">
+                  <div>
+                    <h2>Lista de Municípios por Exclusividade de Fonte</h2>
+                    <p>Clique em qualquer município para abrir sua Ficha Situacional logo abaixo.</p>
+                  </div>
+                  <div class="panel-actions qualifica-tg-actions">
+                    <input id="dom-mun-search" type="search" class="dom-search-input" placeholder="Buscar município ou geocódigo…" aria-label="Buscar município">
+                    <button id="dom-mun-csv" type="button" class="button secondary dom-mini-btn">CSV</button>
+                    
+                  </div>
+                </header>
+                <div id="dom-mun-table" class="scroll dom-mun-table-box"></div>
+                <div class="dom-mun-footer">
+                  <button id="dom-mun-more" type="button" class="button secondary dom-mini-btn" hidden>Mostrar mais municípios</button>
+                </div>
+              </article>
+            </section>
+
+            <section class="qualifica-maps-grid">
+              <article class="panel section">
+                <header class="panel-title">
+                  <div>
+                    <h2>Municípios por UF</h2>
+                    <p>Quantidade de municípios contabilizados · clique na UF para filtrar.</p>
+                  </div>
+                </header>
+                <div class="ideia-map-wrap">
+                  <canvas id="dom-map-mun-uf" class="ideia-map-canvas" aria-label="Mapa de municípios por UF"></canvas>
+                  <div id="dom-map-mun-uf-status" class="ideia-map-status">Carregando mapa…</div>
+                  <div class="q-map-fab-bar">
+                    <button type="button" class="q-map-fab" data-dom-bm-toggle title="Mapa base" aria-label="Escolher mapa base" aria-expanded="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                    </button>
+                    <button type="button" id="dom-map-mun-uf-reset" class="q-map-fab" title="Ver Brasil" aria-label="Enquadrar Brasil">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                    </button>
+                    <div class="q-map-bm-pop dom-bm-pop" hidden></div>
+                  </div>
+                  <div id="dom-map-mun-uf-legend" class="ideia-map-legend"></div>
+                </div>
+              </article>
+
+              <article class="panel section">
+                <header class="panel-title">
+                  <div>
+                    <h2>Requerimentos por UF</h2>
+                    <p>Total de requerimentos contabilizados · clique na UF para filtrar.</p>
+                  </div>
+                </header>
+                <div class="ideia-map-wrap">
+                  <canvas id="dom-map-req-uf" class="ideia-map-canvas" aria-label="Mapa de requerimentos por UF"></canvas>
+                  <div id="dom-map-req-uf-status" class="ideia-map-status">Carregando mapa…</div>
+                  <div class="q-map-fab-bar">
+                    <button type="button" class="q-map-fab" data-dom-bm-toggle title="Mapa base" aria-label="Escolher mapa base" aria-expanded="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                    </button>
+                    <button type="button" id="dom-map-req-uf-reset" class="q-map-fab" title="Ver Brasil" aria-label="Enquadrar Brasil">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                    </button>
+                    <div class="q-map-bm-pop dom-bm-pop" hidden></div>
+                  </div>
+                  <div id="dom-map-req-uf-legend" class="ideia-map-legend"></div>
+                </div>
+              </article>
+            </section>
+
+            <article id="dom-loc-card" class="panel section">
+              <header class="panel-title">
+                <div>
+                  <h2>Localização dos Municípios</h2>
+                  <p>Polígonos reais e centroides dos municípios filtrados · clique para inspecionar e abrir a análise regional.</p>
+                </div>
+              </header>
+              <div class="qualifica-gmap-bar">
+                <div class="qualifica-gmap-precs">
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-loc-chk-polys" checked><span>Polígonos</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-loc-chk-pts" checked><span>Centroides</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-loc-chk-uf" checked><span>Limites UF</span></label>
+                  <span class="ideia-layers-sep" aria-hidden="true">|</span>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-loc-chk-sem" checked><span class="swatch" style="--color:#21a454"></span><span>Sem Sobreposição</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-loc-chk-outros" checked><span class="swatch" style="--color:#1357be"></span><span>Outros órgãos (sem SPU)</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-loc-chk-spu" checked><span class="swatch" style="--color:#f5ac2b"></span><span>Com interferência SPU</span></label>
+                </div>
+              </div>
+              <div class="ideia-map-wrap imovel-pts-wrap">
+                <canvas id="dom-loc-map" class="ideia-map-canvas" aria-label="Mapa de localização dos municípios"></canvas>
+                <div id="dom-loc-status" class="ideia-map-status">Carregando localização…</div>
+                <div class="q-map-fab-bar">
+                  <button type="button" class="q-map-fab" data-dom-bm-toggle title="Mapa base" aria-label="Escolher mapa base" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                  </button>
+                  <button type="button" id="dom-loc-expand" class="q-map-fab" title="Expandir mapa" aria-label="Expandir mapa">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  </button>
+                  <button type="button" id="dom-loc-reset" class="q-map-fab" title="Ver Brasil" aria-label="Enquadrar Brasil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                  </button>
+                  <div class="q-map-bm-pop dom-bm-pop" hidden></div>
+                </div>
+                <div id="dom-loc-legend" class="ideia-map-legend"></div>
+                <div id="dom-loc-detail" class="ideia-map-popup qualifica-gmap-point-card" hidden></div>
+              </div>
+            </article>
+          </div>
+        </details>
+
+        <details class="qualifica-block" open>
+          <summary class="qualifica-block-head">
+            <div>
+              <h2>Ficha Situacional (UF &amp; Município)</h2>
+              <span>Visão consolidada em tela única de ImóvelGEO, QualificaGEO, GeoPNC, sobreposições e mapa do município</span>
+            </div>
+          </summary>
+          <div class="qualifica-block-body dom-ficha-shell">
+            <section class="panel dom-ficha-head" aria-label="Filtros da ficha situacional">
+              <div class="dom-ficha-ident">
+                <strong id="dom-ficha-title">Brasil · Visão Consolidada</strong>
+                <span id="dom-ficha-meta" class="tag">Todos os municípios</span>
+              </div>
+              <div class="dom-ficha-controls">
+                <label class="dom-ficha-field">UF
+                  <select id="dom-reg-uf" aria-label="Filtrar ficha situacional por UF"><option value="">Todas</option></select>
+                </label>
+                <label class="dom-ficha-field">Município
+                  <select id="dom-reg-mun" aria-label="Filtrar ficha situacional por Município"><option value="">Todos os municípios</option></select>
+                </label>
+                <button id="dom-reg-clear" class="button text-button dom-mini-btn" type="button" hidden>Limpar</button>
+                
+              </div>
+            </section>
+
+            <section class="dom-ficha-grid">
+              <div class="dom-ficha-left">
+                <article class="panel dom-ficha-card dom-reg-proj-ig">
+                  <div class="dom-reg-proj-badge">ImóvelGEO</div>
+                  <div class="dom-reg-proj-body">
+                    <div class="dom-reg-nums">
+                      <div><span>Concluídos</span><strong id="dom-reg-ig-hom">—</strong></div>
+                      <div><span>A Fazer</span><strong id="dom-reg-ig-afazer">—</strong></div>
+                    </div>
+                    <div class="dom-reg-prog-row">
+                      <div class="dom-prog-track"><div id="dom-reg-ig-bar" class="dom-prog-fill" style="width:0%"></div></div>
+                      <strong id="dom-reg-ig-pct" class="dom-reg-pct">—</strong>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="panel dom-ficha-card dom-reg-proj-qg">
+                  <div class="dom-reg-proj-badge">QualificaGEO</div>
+                  <div class="dom-reg-proj-body">
+                    <div class="dom-reg-nums">
+                      <div><span>Concluídos</span><strong id="dom-reg-qg-hom">—</strong></div>
+                      <div><span>A Fazer</span><strong id="dom-reg-qg-afazer">—</strong></div>
+                    </div>
+                    <div class="dom-reg-prog-row">
+                      <div class="dom-prog-track"><div id="dom-reg-qg-bar" class="dom-prog-fill" style="width:0%"></div></div>
+                      <strong id="dom-reg-qg-pct" class="dom-reg-pct">—</strong>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="panel dom-ficha-card dom-reg-proj-pnc">
+                  <div class="dom-reg-proj-badge">GeoPNC</div>
+                  <div class="dom-reg-proj-body">
+                    <div class="dom-reg-nums dom-reg-nums--three">
+                      <div><span>Publicado</span><strong id="dom-reg-pnc-pub">—</strong></div>
+                      <div><span>Em Produção</span><strong id="dom-reg-pnc-prod">—</strong></div>
+                      <div><span>Estimado</span><strong id="dom-reg-pnc-est">—</strong></div>
+                    </div>
+                    <div class="dom-reg-prog-row">
+                      <div class="dom-prog-track"><div id="dom-reg-pnc-bar" class="dom-prog-fill" style="width:0%"></div></div>
+                      <strong id="dom-reg-pnc-pct" class="dom-reg-pct">—</strong>
+                    </div>
+                    <span id="dom-reg-pnc-sub" class="dom-ficha-pnc-sub">LPM e LMEO consolidados</span>
+                  </div>
+                </article>
+
+                <article class="panel dom-ficha-req-strip">
+                  <div class="dom-ficha-req-lbl">
+                    <span>Requerimentos no recorte</span>
+                    <small id="dom-reg-req-sub">Todo o Brasil</small>
+                  </div>
+                  <strong id="dom-reg-req" class="dom-ficha-req-val">—</strong>
+                </article>
+
+                <article class="panel dom-ficha-sobr">
+                  <div class="dom-ficha-sobr-head">
+                    <h3>Sobreposições (12 camadas)</h3>
+                    <span>Presença no recorte</span>
+                  </div>
+                  <ul id="dom-reg-sobr-list" class="dom-sobr-list--compact"></ul>
+                </article>
+              </div>
+
+              <article id="dom-citymap-card" class="panel dom-ficha-map-col">
+                <header class="panel-title">
+                  <div>
+                    <h2 id="dom-cm-title">Mapa Espacial do Município</h2>
+                    <p id="dom-cm-sub">Selecione um município acima para carregar linhas GeoPNC, pontos QualificaGEO e polígonos ImóvelGEO.</p>
+                  </div>
+                </header>
+                <div class="dom-city-legend-bar">
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-limite" checked><span class="swatch" style="--color:#0f172a"></span><span>Limite</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-pnc-pub" checked><span class="dom-line-swatch" style="--color:#21a454"></span><span>PNC Pub.</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-pnc-prod" checked><span class="dom-line-swatch" style="--color:#1357be"></span><span>PNC Prod.</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-pnc-est" checked><span class="dom-line-swatch dom-line-swatch--dashed" style="--color:#ea580c"></span><span>PNC Est.</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-qg-ok" checked><span class="dom-dot-swatch" style="--color:#16a34a"></span><span>QG Qualif.</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-qg-pend" checked><span class="dom-dot-swatch" style="--color:#dc2626"></span><span>QG N/Qualif.</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-ig-ok" checked><span class="swatch" style="--color:#7c3aed"></span><span>IG Concl.</span></label>
+                  <label class="ideia-layer-chk"><input type="checkbox" id="dom-cm-chk-ig-exec" checked><span class="swatch" style="--color:#d97706"></span><span>IG Exec.</span></label>
+                </div>
+                <div class="ideia-map-wrap dom-city-map-wrap">
+                  <canvas id="dom-cm-map" class="ideia-map-canvas" aria-label="Mapa espacial do município"></canvas>
+                  <div id="dom-cm-empty" class="dom-city-empty">
+                    <strong>Selecione um município</strong>
+                    <p>Escolha uma UF e um Município no filtro acima (ou clique em qualquer linha da lista de municípios) para carregar LPM/LMEO do GeoPNC, pontos do QualificaGEO e terrenos do ImóvelGEO.</p>
+                  </div>
+                  <div id="dom-cm-status" class="ideia-map-status">Aguardando município…</div>
+                  <div class="q-map-fab-bar">
+                    <button type="button" class="q-map-fab" data-dom-bm-toggle title="Mapa base" aria-label="Escolher mapa base" aria-expanded="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                    </button>
+                    <button type="button" id="dom-cm-expand" class="q-map-fab" title="Expandir mapa" aria-label="Expandir mapa">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </button>
+                    <button type="button" id="dom-cm-reset" class="q-map-fab" title="Centralizar município" aria-label="Centralizar município">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                    </button>
+                    <div class="q-map-bm-pop dom-bm-pop" hidden></div>
+                  </div>
+                  <div id="dom-cm-legend" class="ideia-map-legend"></div>
+                  <div id="dom-cm-detail" class="ideia-map-popup qualifica-gmap-point-card" hidden></div>
+                </div>
+              </article>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>CGGEO360º · Visualização Pública</span>
+    <span class="footer-brand"><img class="footer-demin-logo" src="./demin-dark.png" alt="DEMIN | CGGEO"><span>Secretaria do Patrimônio da União</span></span>
+  </footer>
+</body>
+</html>
