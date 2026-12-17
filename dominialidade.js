@@ -808,7 +808,8 @@
       const wrap = canvas.parentElement;
       if (!wrap || wrap.clientWidth <= 0 || wrap.clientHeight <= 0) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = Math.round(wrap.clientWidth * dpr), ch = Math.round(wrap.clientHeight * dpr);
+      const cw = Math.min(4096, Math.round(wrap.clientWidth * dpr));
+      const ch = Math.min(4096, Math.round(wrap.clientHeight * dpr));
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
       if (!state.camera) fitBrasil();
       else queueDraw();

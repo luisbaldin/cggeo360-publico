@@ -338,13 +338,22 @@
       }
     }).catch(() => {});
 
-    const legend = document.getElementById("dom-cm-legend");
-    if (legend && !document.getElementById("dom-public-note")) {
+    const sub = document.getElementById("dom-cm-sub");
+    if (sub) {
+      sub.textContent = "Selecione um município acima para visualizar o contorno municipal e a ficha situacional.";
+    }
+    document.querySelectorAll(".dom-city-legend-bar .ideia-layer-chk").forEach(lbl => {
+      const inp = lbl.querySelector("input");
+      if (inp && inp.id !== "dom-cm-chk-limite") lbl.hidden = true;
+    });
+
+    const mapWrap = document.querySelector("#dom-citymap-card .dom-city-map-wrap");
+    if (mapWrap && !document.getElementById("dom-public-note")) {
       const p = document.createElement("p");
       p.id = "dom-public-note";
       p.className = "dom-public-note";
       p.textContent = "Visualização pública: exibe o contorno municipal. Camadas detalhadas de lotes e linhas demarcatórias ficam disponíveis na versão interna.";
-      legend.insertAdjacentElement("afterend", p);
+      mapWrap.insertAdjacentElement("afterend", p);
     }
 
     const runRoute = () => {

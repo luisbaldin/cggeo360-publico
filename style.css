@@ -636,7 +636,7 @@ dialog#admin-user-dialog { width: min(96vw, 720px); max-height: 92vh; }
 .ideia-layers-sep { color: var(--stroke); }
 .ideia-layer-chk { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; color: var(--ink); font-weight: 600; }
 .ideia-map-wrap { position: relative; height: 460px; border-radius: 10px; overflow: hidden; border: 1px solid var(--stroke); background: #eaf3fb; }
-.ideia-map-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.ideia-map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .ideia-map-canvas.dragging { cursor: grabbing; }
 .ideia-map-status { position: absolute; top: 10px; left: 10px; z-index: 4; padding: .3rem .62rem; border-radius: 999px; background: #ffffffeb; border: 1px solid var(--stroke); color: var(--ink); font-size: .78rem; font-weight: 600; box-shadow: 0 2px 8px #00000018; pointer-events: none; }
 .ideia-map-legend { position: absolute; bottom: 10px; left: 10px; z-index: 4; padding: .5rem .7rem; border-radius: 8px; background: #fffffff0; border: 1px solid var(--stroke); color: var(--ink); font-size: .76rem; line-height: 1.35; box-shadow: 0 4px 12px #0000001a; max-width: 240px; }
@@ -1026,7 +1026,7 @@ dialog#admin-user-dialog { width: min(96vw, 720px); max-height: 92vh; }
 .dom-ficha-req-lbl small { font-size: .74rem; color: var(--muted); }
 .dom-ficha-req-val { font-size: 1.35rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
 
-.dom-ficha-sobr { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .45rem; padding: .72rem .95rem; }
+.dom-ficha-sobr { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: .45rem; padding: .72rem .95rem; }
 .dom-ficha-sobr-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .dom-ficha-sobr-head h3 { margin: 0; font-size: .86rem; font-weight: 750; color: var(--navy); }
 .dom-ficha-sobr-head span { font-size: .73rem; color: var(--muted); }
@@ -1040,7 +1040,7 @@ dialog#admin-user-dialog { width: min(96vw, 720px); max-height: 92vh; }
 .dom-ficha-map-col .panel-title { margin-bottom: .1rem; }
 .dom-ficha-map-col .panel-title h2 { font-size: 1rem; margin: 0; }
 .dom-ficha-map-col .panel-title p { font-size: .78rem; margin: .15rem 0 0; }
-.dom-city-map-wrap { flex: 1; min-height: 410px; height: auto; position: relative; }
+.dom-city-map-wrap { flex: 1; min-height: 430px; position: relative; }
 .dom-city-empty { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .55rem; padding: 1.5rem; background: rgba(234, 243, 251, 0.92); backdrop-filter: blur(4px); border-radius: 10px; }
 .dom-city-empty strong { font-size: 1.05rem; color: var(--navy); }
 .dom-city-empty p { max-width: 38ch; font-size: .86rem; color: var(--muted); }
